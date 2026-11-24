@@ -1,0 +1,78 @@
+dateModified: 1795540300
+email:
+  fromEmail: $EMAIL_FROM_ADDRESS
+  fromName: $EMAIL_SENDER_NAME
+  replyToEmail: $EMAIL_REPLY_TO_ADDRESS
+  template: $EMAIL_HTML_EMAIL_TEMPLATE
+  transportSettings:
+    host: $EMAIL_SMTP_HOST_NAME
+    password: $EMAIL_SMTP_PASSWORD
+    port: $EMAIL_SMTP_PORT
+    useAuthentication: '1'
+    username: $EMAIL_SMTP_USERNAME
+  transportType: craft\mail\transportadapters\Smtp
+meta:
+  __names__:
+    1a35bfab-6a39-4c03-b273-2d5e3151c335: 'Rubin Telescope Education and Public Outreach' # Rubin Telescope Education and Public Outreach
+    2c2e1c6a-eb4d-44f1-9a43-8d79b326f354: ES # ES
+    05b71c40-b1ec-4b33-ac48-b9b0c7fc81b6: Description # Description
+    6f0c128e-9978-41c2-b982-dcdf3933b0e2: Homepage # Homepage
+    7bd60210-4767-46b3-b735-61a1499b90b7: 'Redirect Page' # Redirect Page
+    8dc1c6cb-eb37-4ad7-b9c8-7d0891fcd42d: Pages # Pages
+    77f02908-0342-4917-9d14-38f769d15c39: Pages # Pages
+    90aa9610-a9c9-4531-95f8-d0068046ae25: 'Sort Options' # Sort Options
+    222de7cf-741d-4d1f-b274-acc85a3c454c: 'Link To' # Link To
+    0481b024-bc6f-4104-bc1c-802615313aaa: 'Page Type' # Page Type
+    4994da56-0831-400d-b1d1-ade611fd5da1: Title # Title
+    5548ce5c-5ad4-494e-93be-8ff129618d20: Text # Text
+    075467b0-0dee-453c-9df0-0de6d2443cf8: Homepage # Homepage
+    547128fa-4529-4483-9968-66425996b69f: EN # EN
+    a46e7379-7773-4ce4-9c59-434567870f0c: 'Content Blocks' # Content Blocks
+    aee57b4f-2623-44fc-af2b-c670f6e1babe: 'Site information' # Site information
+    c6d1924e-d9ec-4547-bb6d-bddb9b46b774: Description # Description
+    c430001c-4bfc-4154-9e13-f5ada3b4a22d: Text # Text
+    cec04a25-43ba-4f4c-81bd-b71f48731b5a: 'Public Schema' # Public Schema
+    f8a590d0-db30-4e06-9d6d-6cfd7613147e: 'Hide Title' # Hide Title
+plugins:
+  ckeditor:
+    edition: standard
+    enabled: true
+    schemaVersion: 5.6.0.0
+  google-cloud:
+    edition: standard
+    enabled: true
+    schemaVersion: '2.0'
+  neo:
+    edition: standard
+    enabled: true
+    licenseKey: P86UE2U77O4G56FE7414SOQB
+    schemaVersion: 5.1.0.1
+  next-builds:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
+    settings:
+      activeSections:
+        __assoc__:
+          -
+            - homepage
+            - '1'
+          -
+            - pages
+            - '1'
+      nextApiBaseUrl: $NEXT_API_BASE_URL
+      nextSecretToken: $NEXT_REVALIDATE_SECRET_TOKEN
+system:
+  edition: pro
+  live: true
+  name: 'Rubin Craft CMS Starter'
+  retryDuration: null
+  schemaVersion: 5.12.0.2
+  timeZone: America/Los_Angeles
+users:
+  allowPublicRegistration: false
+  deactivateByDefault: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  requireEmailVerification: true

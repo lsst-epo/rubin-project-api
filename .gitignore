@@ -1,0 +1,10 @@
+api/web/assets/
+.DS_Store
+log/access.log
+log/error.log
+.env
+app.yaml
+docker-compose-local-db.yml
+google-app-credentials.json
+.idea
+api/supervisor.log

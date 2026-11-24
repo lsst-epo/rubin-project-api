@@ -1,0 +1,15 @@
+columnSuffix: uwgsrdeu
+handle: hideTitle
+instructions: null
+name: 'Hide Title'
+searchable: false
+settings:
+  default: false
+  offLabel: show
+  onLabel: hide
+  showLabelsInCards: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch
+warning: null

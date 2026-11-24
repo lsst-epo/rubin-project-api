@@ -1,0 +1,51 @@
+{
+    "require": {
+        "craftcms/ckeditor": "^5.9.0",
+        "craftcms/cms": "^5.12.2",
+        "craftcms/google-cloud": "^2.2.2",
+        "lsst-epo/craft-next-js-builds": "3.0.0",
+        "spicyweb/craft-neo": "^5.5.14",
+        "vlucas/phpdotenv": "^5.4.0",
+        "yiisoft/yii2-redis": "^2.0"
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/lsst-epo/craft-next-js-builds.git"
+        },
+        {
+            "type": "composer",
+            "url": "https://composer.craftcms.com",
+            "canonical": false
+        }
+    ],
+    "require-dev": {
+        "yiisoft/yii2-shell": "^2.0.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "modules\\": "modules/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "8.2"
+        },
+        "allow-plugins": {
+            "yiisoft/yii2-composer": true,
+            "craftcms/plugin-installer": true
+        },
+        "audit": {
+            "block-insecure": false
+        },
+        "policy": {
+            "advisories": {
+                "block": false
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

@@ -1,0 +1,57 @@
+# docker-compose-local-db.sample.yml
+
+services:
+  cache:
+    image: redis:7-alpine
+  craft:
+    build: ./
+    depends_on:
+      cache:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./api:/var/www/html
+    environment:
+      ENVIRONMENT: dev
+      SECURITY_KEY: biff
+      DB_DSN: pgsql:host=postgres;dbname=craft
+      DB_SERVER: postgres
+      DB_NAME: craft
+      DB_USER: craft
+      DB_PASSWORD: rootroot
+      DB_DATABASE: craft
+      DB_SCHEMA: public
+      DB_DRIVER: pgsql
+      DB_PORT: 5432
+      PRIMARY_SITE_URL: http://localhost:8080
+      WEB_BASE_URL: http://localhost:3000
+      ALIAS_PREVIEW_URL_FORMAT: http://localhost:3000/api/preview?site={site}&entryUid={sourceUid}
+      REDIS_HOSTNAME: cache
+      REDIS_PORT: 6379
+      REDIS_CRAFT_DB: 0
+      REDIS_USE_SSL: "false"
+      PORT: 8080
+      NEXT_API_BASE_URL: http://host.docker.internal:3000/api
+      NEXT_REVALIDATE_SECRET_TOKEN: super-secret-token
+    ports:
+      - "8080:8080"
+  postgres:
+    build: ./db
+    environment:
+      POSTGRES_ROOT_PASSWORD: root
+      POSTGRES_USER: craft
+      POSTGRES_PASSWORD: rootroot
+      POSTGRES_DB: craft
+    volumes:
+      # Persistent data
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "export PGPASSWORD=$${POSTGRES_PASSWORD}; pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"]
+      interval: 30s
+      timeout: 60s
+      retries: 5
+      start_period: 80s
+
+volumes:
+  pgdata:
