@@ -27,7 +27,7 @@ return [
         'redis' => [
             'class' => yii\redis\Connection::class,
             'hostname' => App::env('REDIS_HOSTNAME') ?: 'localhost',
-            'port' => App::env('REDIS_PORT') ?: 6379,
+            'port' => App::env('REDIS_PORT') ?: 6378,
             'password' => App::env('REDIS_PASSWORD') ?: null,
             'database' => App::env('REDIS_CRAFT_DB') ?: 0,
             'useSSL' => App::parseBooleanEnv('$REDIS_USE_SSL') ?? false,
